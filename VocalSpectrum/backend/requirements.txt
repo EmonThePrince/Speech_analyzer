@@ -1,0 +1,8 @@
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
+python-multipart==0.0.18
+librosa==0.10.2
+numpy>=2.0.0
+soundfile==0.12.1
+scipy>=1.14.0
+imageio-ffmpeg>=0.5.1

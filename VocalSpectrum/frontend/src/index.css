@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+body {
+  overflow-x: hidden;
+}
+
+.glow-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.glow-bg::before,
+.glow-bg::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.15;
+}
+
+.glow-bg::before {
+  width: 600px;
+  height: 600px;
+  background: #6366f1;
+  top: -180px;
+  left: -120px;
+  animation: drift 20s ease-in-out infinite alternate;
+}
+
+.glow-bg::after {
+  width: 500px;
+  height: 500px;
+  background: #ec4899;
+  bottom: -100px;
+  right: -100px;
+  animation: drift 24s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes drift {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(60px, 40px); }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fade-up 0.5s ease-out both;
+}
+
+.fade-in-d1 { animation-delay: 0.05s; }
+.fade-in-d2 { animation-delay: 0.1s; }
+.fade-in-d3 { animation-delay: 0.15s; }
+.fade-in-d4 { animation-delay: 0.2s; }
+.fade-in-d5 { animation-delay: 0.25s; }
+.fade-in-d6 { animation-delay: 0.3s; }
